@@ -1,0 +1,123 @@
+=== 1. ENREGISTREMENT DU PARC ===
+[OK] Totaux nuls pour un parc vide
+[OK] Ajout du poste Dell
+[OK] Ajout du poste Lenovo
+[OK] Ajout du serveur HPE
+[OK] Ajout du serveur Dell
+[OK] Ajout du commutateur Cisco
+[OK] Ajout du commutateur Netgear
+[OK] Doublon DELL-001 refuse
+[OK] Pointeur nul refuse
+[OK] Six objets apres les refus
+
+=== 2. RECHERCHES ET CHANGEMENTS D'ETAT ===
+[OK] Poste retrouve par ID, non affecte
+[OK] Affectation de Salma Amrani
+[OK] Serveur et commutateur retrouves par numero de serie
+[OK] Serveur en maintenance, 890 EUR/an
+[OK] Reseau a 10 Gbps, 394 EUR/an
+[OK] Avant reforme, 1764 EUR/an
+[OK] Reseau reforme, 0 EUR/an
+[OK] Remise en service du commutateur refusee
+
+=== INVENTAIRE COMPLET DU PARC INFORMATIQUE ===
+[ID #1] Poste de travail | SN: DELL-001 | Dell Latitude 5540 (2024)
+    Etat: En service | Achat: 1400.00 EUR | Maintenance/an: 95.00 EUR
+    OS: Ubuntu 24.04 LTS | RAM: 64 Go | Utilisateur: Salma Amrani
+----------------------------------------------------------------------------
+[ID #2] Poste de travail | SN: LEN-002 | Lenovo ThinkPad T14 (2025)
+    Etat: En service | Achat: 1000.00 EUR | Maintenance/an: 50.00 EUR
+    OS: Windows 11 | RAM: 32 Go | Utilisateur: Non affecte
+----------------------------------------------------------------------------
+[ID #3] Serveur | SN: HPE-104 | HPE ProLiant DL380 (2023)
+    Etat: En maintenance | Achat: 6500.00 EUR | Maintenance/an: 890.00 EUR
+    CPU: 32 coeurs | Stockage: 8 To | Virtualise: Oui
+----------------------------------------------------------------------------
+[ID #4] Serveur | SN: DELL-105 | Dell PowerEdge T350 (2024)
+    Etat: En service | Achat: 3000.00 EUR | Maintenance/an: 300.00 EUR
+    CPU: 8 coeurs | Stockage: 4 To | Virtualise: Non
+----------------------------------------------------------------------------
+[ID #5] Equipement reseau | SN: CSCO-09 | Cisco Catalyst 9300 (2022)
+    Etat: Hors service | Achat: 2200.00 EUR | Maintenance/an: 0.00 EUR
+    Ports: 48 | Debit: 10 Gbps | IP admin: 192.168.10.1
+----------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN: NET-010 | Netgear GS324T (2024)
+    Etat: En service | Achat: 500.00 EUR | Maintenance/an: 35.00 EUR
+    Ports: 24 | Debit: 1 Gbps | IP admin: 192.168.10.2
+----------------------------------------------------------------------------
+
+=== INVENTAIRE FILTRE : EN SERVICE ===
+[ID #1] Poste de travail | SN: DELL-001 | Dell Latitude 5540 (2024)
+    Etat: En service | Achat: 1400.00 EUR | Maintenance/an: 95.00 EUR
+    OS: Ubuntu 24.04 LTS | RAM: 64 Go | Utilisateur: Salma Amrani
+----------------------------------------------------------------------------
+[ID #2] Poste de travail | SN: LEN-002 | Lenovo ThinkPad T14 (2025)
+    Etat: En service | Achat: 1000.00 EUR | Maintenance/an: 50.00 EUR
+    OS: Windows 11 | RAM: 32 Go | Utilisateur: Non affecte
+----------------------------------------------------------------------------
+[ID #4] Serveur | SN: DELL-105 | Dell PowerEdge T350 (2024)
+    Etat: En service | Achat: 3000.00 EUR | Maintenance/an: 300.00 EUR
+    CPU: 8 coeurs | Stockage: 4 To | Virtualise: Non
+----------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN: NET-010 | Netgear GS324T (2024)
+    Etat: En service | Achat: 500.00 EUR | Maintenance/an: 35.00 EUR
+    Ports: 24 | Debit: 1 Gbps | IP admin: 192.168.10.2
+----------------------------------------------------------------------------
+
+=== 3. BILAN AVANT SUPPRESSION ===
+Objets en memoire       : 6
+Cout total d'acquisition: 14600.00 EUR
+Maintenance annuelle    : 1370.00 EUR
+[OK] Compteur et totaux conformes aux calculs manuels
+
+=== 4. RETRAIT DU POSTE LENOVO ===
+[OK] Suppression de l'ID 2
+[OK] Poste introuvable par ID et par serie apres suppression
+[OK] Suppression et changement d'etat impossibles pour un ID absent
+Objets en memoire       : 5
+Cout total d'acquisition: 13600.00 EUR
+Maintenance annuelle    : 1320.00 EUR
+[OK] Compteur et totaux conformes aux calculs manuels
+[OK] Tous les objets du parc sont liberes
+
+=== 5. PORTEE, COPIE ET ETATS ===
+Avant le bloc : 0
+[OK] Les deux objets demarrent en service
+[ID #8] Poste de travail | SN: PC-A | Dell OptiPlex (2024)
+    Etat: En service | Achat: 1000.00 EUR | Maintenance/an: 50.00 EUR
+    OS: Linux | RAM: 32 Go | Utilisateur: Non affecte
+[ID #9] Serveur | SN: SRV-B | HPE DL360 (2022)
+    Etat: En service | Achat: 3000.00 EUR | Maintenance/an: 300.00 EUR
+    CPU: 8 coeurs | Stockage: 2 To | Virtualise: Non
+[OK] 32 Go, pas de majoration
+[OK] 8 coeurs, pas de majoration
+[OK] Passage en maintenance
+[OK] Copie avec nouvel ID, meme serie et meme etat
+Dans le bloc  : 3
+[OK] Deux objets sur la pile, un sur le tas
+[OK] Retour en service de la copie sans modifier l'original
+[OK] Retour en service interdit apres reforme
+[OK] Retour en maintenance interdit apres reforme
+[OK] Poste et serveur reformes, 0 EUR/an
+Apres le bloc : 0
+[OK] Les trois objets ont ete detruits
+
+=== 6. SEUILS ET DONNEES INVALIDES ===
+[OK] 64 Go, majoration de 25 EUR
+[OK] 16 puis 17 coeurs, 400 puis 415 EUR
+[OK] 1 Gbps, pas de majoration
+[OK] Prix nul refuse
+[OK] Prix initial conserve apres le refus
+[OK] Nouveau prix pris en compte
+[OK] Prix negatif refuse
+[OK] Numero de serie vide refuse
+[OK] Annee 1989 refusee
+[OK] RAM nulle refusee
+[OK] Nombre de coeurs nul refuse
+[OK] Stockage negatif refuse
+[OK] Nombre de ports nul refuse
+[OK] Debit nul refuse
+[OK] Aucun objet supplementaire apres les constructions refusees
+[OK] Compteur final a zero
+
+BILAN : 51 tests reussis.

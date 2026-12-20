@@ -1,0 +1,90 @@
+TP 4 / CI 1 — Gestion d’un parc informatique
+Diagramme de classes simplifié en notation PlantUML
+Le diagramme mis en page figure aussi dans le rapport, page 2.
+
+@startuml
+skinparam classAttributeIconSize 0
+
+enum EtatEquipement {
+  EN_SERVICE
+  EN_MAINTENANCE
+  HORS_SERVICE
+}
+
+abstract class Equipement {
+  - {static} prochainId : int
+  - {static} nbEquipementsActifs : int
+  - id : const int
+  - numeroSerie : const string
+  - marque : string
+  - modele : string
+  - anneeAcquisition : int
+  - prixAchat : double
+  - etat : EtatEquipement
+  + {static} getNbEquipementsActifs() : int
+  + getId() : int
+  + getNumeroSerie() : const string&
+  + getMarque() : const string&
+  + getModele() : const string&
+  + getAnneeAcquisition() : int
+  + getPrixAchat() : double
+  + getEtat() : EtatEquipement
+  + setPrixAchat(prix : double)
+  + changerEtat(nouvelEtat : EtatEquipement)
+  + {abstract} calculerCoutMaintenance() : double
+  + {abstract} getCategorie() : string
+  + afficherInfos()
+  + ~Equipement()
+}
+
+class PosteTravail {
+  - os : string
+  - ramGo : int
+  - utilisateur : string
+  + affecterUtilisateur(nom : const string&)
+  + getUtilisateur() : const string&
+  + afficherInfos()
+  + calculerCoutMaintenance() : double
+  + getCategorie() : string
+}
+
+class Serveur {
+  - nbCoeurs : int
+  - stockageTo : double
+  - estVirtualise : bool
+  + afficherInfos()
+  + calculerCoutMaintenance() : double
+  + getCategorie() : string
+}
+
+class EquipementReseau {
+  - nbPorts : int
+  - debitGbps : double
+  - adresseIP : string
+  + afficherInfos()
+  + calculerCoutMaintenance() : double
+  + getCategorie() : string
+}
+
+class ParcInformatique {
+  - equipements : vector<unique_ptr<Equipement>>
+  + ajouterEquipement(e : unique_ptr<Equipement>) : bool
+  + rechercherParId(id : int) : Equipement*
+  + rechercherParNumeroSerie(sn : const string&) : Equipement*
+  + changerEtat(id : int, etat : EtatEquipement) : bool
+  + supprimerEquipement(id : int) : bool
+  + afficherInventaire()
+  + afficherParEtat(etat : EtatEquipement)
+  + calculerCoutTotalAcquisition() : double
+  + calculerCoutTotalMaintenance() : double
+}
+
+Equipement <|-- PosteTravail
+Equipement <|-- Serveur
+Equipement <|-- EquipementReseau
+ParcInformatique "0..1" *-- "0..*" Equipement : possède
+Equipement ..> EtatEquipement : utilise
+@enduml
+
+Un équipement peut exister hors du parc (test sur la pile, copie ou objet
+avant insertion). Une fois enregistré, il appartient à un seul parc.

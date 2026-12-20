@@ -1,0 +1,4 @@
+*.exe
+*.o
+*.d
+/gestion_parc
